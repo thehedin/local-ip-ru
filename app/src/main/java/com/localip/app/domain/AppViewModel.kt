@@ -179,19 +179,22 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val s = net.value
         val source = sourceLabel(s.source)
         return buildString {
-            append(str(R.string.ip_label)).append("：").append(s.ipv4 ?: "—").append('\n')
+            append(str(R.string.share_line_fmt, str(R.string.ip_label), s.ipv4 ?: "—")).append('\n')
             append(str(R.string.source_prefix)).append(source)
             if (s.source == NetSource.ETHERNET && !s.adapterName.isNullOrBlank()) {
                 append(" · ").append(s.adapterName)
             }
             if (!s.gateway.isNullOrBlank()) {
-                append('\n').append(str(R.string.row_gateway)).append("：").append(s.gateway)
+                append('\n').append(str(R.string.share_line_fmt, str(R.string.row_gateway), s.gateway))
             }
-            if (!s.subnetMask.isNullOrBlank()) {
-                append('\n').append(str(R.string.row_mask)).append("：").append(s.subnetMask)
+            val mask = s.subnetMask
+            if (!mask.isNullOrBlank()) {
+                append('\n').append(str(R.string.share_line_fmt, str(R.string.row_mask), mask))
             }
             if (!s.dnsPrimary.isNullOrBlank()) {
-                append('\n').append(str(R.string.row_dns)).append("：").append(s.dns.joinToString(", "))
+                append('\n').append(
+                    str(R.string.share_line_fmt, str(R.string.row_dns), s.dns.joinToString(", "))
+                )
             }
         }
     }
@@ -314,7 +317,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
         file.bufferedWriter(Charsets.UTF_8).use { w ->
             w.write("\uFEFF") // BOM：Excel 打开中文不乱码
-            w.write("IP,来源,详情,接口,时间\n")
+            w.write(ctx.getString(R.string.csv_header))
             rows.forEach { r ->
                 w.write(
                     listOf(

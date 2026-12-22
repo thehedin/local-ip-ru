@@ -13,6 +13,11 @@ build/
 local.properties
 *.jks
 *.keystore
+keystore.properties
+/tools/
+/tools/**
+jdk-*/
+android-sdk/
 
 # 构建产物不入库（APK 走 GitHub Releases 分发）
 *.apk

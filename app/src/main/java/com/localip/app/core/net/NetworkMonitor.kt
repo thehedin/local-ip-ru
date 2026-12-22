@@ -162,11 +162,11 @@ class NetworkMonitor(context: Context) {
         // 所以 VID/PID 那条路才是主力兜底。非有线接口不给型号（避免 Wi-Fi 显示成 "wlan0"）。
         val isWiredIface = NetUtils.isWiredIface(iface)
         val adapter = if (isWiredIface) {
-            NetUtils.adapterNameFromSys(iface)
+            NetUtils.adapterNameFromSys(appContext, iface)
                 ?: NetUtils.usbEthernetName(appContext)
                 ?: iface
         } else {
-            NetUtils.adapterNameFromSys(iface)
+            NetUtils.adapterNameFromSys(appContext, iface)
         }
 
         // ---- 连接速率 ----

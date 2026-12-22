@@ -17,12 +17,9 @@ import com.localip.app.R
  *   与设计稿的 Noto Sans SC 同源。动态文本（SSID、适配器型号）也走它，
  *   靠系统 font fallback 杜绝豆腐块。
  */
-val SerifSC = FontFamily(
-    Font(R.font.noto_serif_sc_400, FontWeight.Normal),
-    Font(R.font.noto_serif_sc_500, FontWeight.Medium),
-    Font(R.font.noto_serif_sc_600, FontWeight.SemiBold),
-    Font(R.font.noto_serif_sc_700, FontWeight.Bold),
-)
+// Bundled Noto Serif SC subset has no Cyrillic glyphs, so UI serif text uses
+// the platform serif family (Noto Serif on Samsung) which covers Russian.
+val SerifSC = FontFamily.Serif
 
 val MonoJB = FontFamily(
     Font(R.font.jetbrains_mono_400, FontWeight.Normal),

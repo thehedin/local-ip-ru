@@ -1,144 +1,148 @@
-# 本地 IP · Local IP
+# Local IP
 
-> 一个 Android 小工具：**插上 USB-C 转 RJ45 网卡，立刻看到路由器分配给你的那个 IP**。
-> 附 iperf3 局域网测速。
->
-> An Android utility that shows the LAN IP assigned to your **USB-C to Ethernet adapter**,
-> plus a built-in iperf3 speed test.
+Русская локализация приложения Local IP. Оригинальный проект: https://github.com/bybixi/local-ip, автор bybixi. Распространяется по лицензии MIT.
+
+Изменения в этом репозитории касаются только перевода интерфейса. Поведение приложения не менялось.
+
+Исходный китайский README сохранён как [README.zh.md](README.zh.md).
+
+> Небольшая Android-утилита: **подключите USB-C–RJ45 карту и сразу увидите IP, который выдал маршрутизатор**.
+> Есть встроенный тест скорости iperf3.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-22d3ee.svg)](LICENSE)
-[![Platform](https://img.shields.io/badge/Platform-Android%206.0%2B-3ddc84.svg)](#)
+[![Platform](https://img.shields.io/badge/Platform-Android%206.0%2B-3ddc84.svg)](#требования)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.0-7f52ff.svg)](https://kotlinlang.org)
 [![Compose](https://img.shields.io/badge/Jetpack%20Compose-Material3-4285f4.svg)](https://developer.android.com/jetpack/compose)
 
 ---
 
-## 为什么做这个
+## Зачем это нужно
 
-用 USB 网卡（Type-C 转 RJ45）调试设备时，最烦的一步是**确认到底拿到了哪个 IP**：
+При отладке через USB-карту (Type-C–RJ45) самое неудобное — **понять, какой именно IP вы получили**:
 
-- 系统设置里翻半天，网络信息藏在多层菜单下；
-- 插着网卡但 DHCP 还没完成时，系统显示的网络可能**还是 Wi-Fi**，让人误判；
-- 想知道链路真实带宽，还得另开终端敲 iperf3。
+- в системных настройках сетевые данные спрятаны глубоко в меню;
+- если карта уже вставлена, а DHCP ещё не завершился, система может **по-прежнему показывать Wi-Fi**, и легко ошибиться;
+- чтобы узнать реальную полосу линка, обычно нужен отдельный терминал и iperf3.
 
-这个 App 把这三件事收敛成一个即时可读的界面：**插上就有反馈，插拔状态一目了然**。
+Приложение собирает эти три задачи в один экран: **после подключения сразу виден статус, вставка и извлечение карты читаются сразу**.
 
-## 截图
+## Скриншоты
 
-| 概览 | 网络详情 | 测速 |
+Скриншоты сняты в эмуляторе Android. USB-C–RJ45 карты там нет: эмулятор показывает свой виртуальный Ethernet `eth0` (`10.0.2.15`), а не состояние «карта не подключена».
+
+| Обзор | Детали | Тест скорости |
 |---|---|---|
-| ![概览](docs/screenshots/01-overview.png) | ![网络详情](docs/screenshots/02-detail.png) | ![测速](docs/screenshots/03-speed.png) |
+| ![Обзор](screenshots/01-overview.png) | ![Детали](screenshots/02-detail.png) | ![Тест скорости](screenshots/03-speed.png) |
 
-| 连接记录 | 设置 | 测速 · 服务端 |
+| Журнал | Настройки | Тест скорости · сервер |
 |---|---|---|
-| ![记录](docs/screenshots/04-records.png) | ![设置](docs/screenshots/05-settings.png) | ![服务端](docs/screenshots/07-speed-server.png) |
+| ![Журнал](screenshots/04-records.png) | ![Настройки](screenshots/05-settings.png) | ![Сервер](screenshots/07-speed-server.png) |
 
-## 功能
+## Возможности
 
-**概览** —— 四态状态机，一眼看出当前处境：
+**Обзор** — четыре состояния, по которым сразу видно текущую ситуацию:
 
-| 状态 | 表现 |
+| Состояние | Как выглядит |
 |---|---|
-| 有线已连接 | 青色，大号显示路由器分配的 IP、链路速率、网卡型号 |
-| 检测中 DHCP | 青色 + 骨架屏与进度步骤（网卡在但还没拿到 IP） |
-| **未连接转接器** | 琥珀色，**仍然显示 Wi-Fi 的 IP**，并明确标注来源与提示 |
-| 无网络 | 兜底引导 |
+| Проводная карта подключена | Бирюзовый экран, крупно IP от маршрутизатора, скорость линка, модель карты |
+| Получение адреса по DHCP | Бирюзовый экран, скелетон и шаги прогресса (карта есть, IP ещё нет) |
+| **Карта не подключена** | Янтарный экран, **по-прежнему показан IP из Wi-Fi**, источник подписан явно |
+| Нет сети | Запасная подсказка, как подключиться |
 
-**网络详情** —— IPv4 / IPv6 / MAC、网关 / 子网掩码 / 首选与备用 DNS、连接速率 / MTU / 网卡型号。
+**Детали сети** — IPv4 / IPv6 / MAC, шлюз / маска подсети / основной и резервный DNS, скорость линка / MTU / модель карты.
 
-**测速** —— 内置 **iperf3 3.22**，两种角色：
+**Тест скорости** — встроенный **iperf3 3.22**, две роли:
 
-- **客户端**：连别人的 iperf3 服务器。TCP/UDP、下载/上传/双向、时长与并发流可调，实时速率 + 进度条，结果自动入库。
-- **服务端**：手机当 server，直接给出本机 IP 和电脑端要执行的命令。
+- **Клиент**: подключение к чужому серверу iperf3. TCP/UDP, загрузка/отдача/оба направления, длительность и число параллельных потоков, текущая скорость и полоса прогресса, результат сохраняется автоматически.
+- **Сервер**: телефон работает как server и сразу показывает свой IP и команду для компьютера.
 
-**连接记录** —— 自动保存最近 N 次连接并高亮当前连接，支持清空与导出 CSV。
+**Журнал подключений** — автоматически сохраняет последние N подключений и подсвечивает текущее. Можно очистить журнал и экспортировать CSV.
 
-**网关探测** —— 真实 ping 默认网关，显示平均/最小延迟与丢包。
+**Пинг шлюза** — настоящий ping шлюза по умолчанию, средняя и минимальная задержка, потери.
 
-**其他** —— 连接成功通知、自动复制 IP、IP 显示格式（十进制 / CIDR）、深色界面（严格还原设计稿）。
+**Прочее** — уведомление об успешном подключении, автокопирование IP, формат отображения IP (десятичный / CIDR), тёмный интерфейс.
 
-## 安装
+## Требования
 
-从 [Releases](../../releases) 下载 APK 安装，或自行构建（见下）。
+- **Android 6.0 (API 24) и выше**
+- устройство **arm64**
 
-要求 **Android 6.0 (API 24) 及以上**、**arm64 设备**。
+Для работы проводной сети прошивка должна содержать драйвер USB Ethernet. Подробности — в разделе «Известные ограничения».
 
-## 构建
+## Установка
+
+Скачайте APK со страницы [Releases](../../releases) и установите его. Перед установкой разрешите установку из неизвестных источников.
+
+Либо соберите приложение самостоятельно (см. ниже).
+
+## Сборка
 
 ```bash
-# 需要 JDK 17 + Android SDK (platforms;android-35 / build-tools;35.0.0)
+# Нужны JDK 17 + Android SDK (platforms;android-35 / build-tools;35.0.0)
 ./gradlew assembleDebug          # macOS / Linux
 gradlew.bat assembleDebug        # Windows
 ```
 
-产物：`app/build/outputs/apk/debug/app-debug.apk`
+Результат: `app/build/outputs/apk/debug/app-debug.apk`
 
 ```bash
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-## 实现要点
+## Как это устроено
 
-几个踩过坑才搞对的地方，供参考：
+Несколько мест, которые удалось сделать правильно только после ошибок. Оставлено как в оригинале, для справки.
 
-### 1. 只看默认网络进不了「检测中」态
+### 1. По одному default network нельзя попасть в состояние получения адреса
 
-插着网卡但 DHCP 还没完成时，**系统默认网络仍然是 Wi-Fi**，所以单靠 `registerDefaultNetworkCallback`
-永远看不到"网卡已插入、IP 待分配"这个中间态。
+Если карта уже вставлена, а DHCP ещё не завершился, **системная сеть по умолчанию всё ещё Wi-Fi**. Поэтому один только `registerDefaultNetworkCallback` никогда не покажет промежуточное состояние «карта вставлена, IP ещё не выдан».
 
-`NetworkMonitor` 用**三个信号源**合并成一条 Flow：
+`NetworkMonitor` собирает **три источника сигналов** в один Flow:
 
-1. 默认网络回调 —— 拿"当前生效"的 IP / 网关 / DNS
-2. **以太网专项请求** `registerNetworkCallback(TRANSPORT_ETHERNET)` —— 网卡一插上就回调，**不等 DHCP**
-   （刻意**不加** `NET_CAPABILITY_INTERNET`，否则"网卡在但没配好"时不上报）
-3. 2 秒轮询兜底 —— 部分 ROM 不上报尚未配好的以太网
+1. callback сети по умолчанию — текущие IP / шлюз / DNS;
+2. **отдельный запрос Ethernet** `registerNetworkCallback(TRANSPORT_ETHERNET)` — callback приходит сразу после вставки карты, **не дожидаясь DHCP**
+   (намеренно **без** `NET_CAPABILITY_INTERNET`, иначе «карта есть, но ещё не настроена» не будет видно);
+3. опрос каждые 2 секунды — часть прошивок не сообщает о ещё не настроенном Ethernet.
 
-### 2. 来源判断必须两层
+### 2. Источник сети нужно определять в два слоя
 
 ```kotlin
-if (caps.hasTransport(TRANSPORT_ETHERNET)) return ETHERNET       // ① 标志位
-if (iface.startsWith("eth"|"usb"|"rndis"|"enp")) return ETHERNET // ② 接口名兜底
+if (caps.hasTransport(TRANSPORT_ETHERNET)) return ETHERNET       // ① флаг транспорта
+if (iface.startsWith("eth"|"usb"|"rndis"|"enp")) return ETHERNET // ② запасной признак по имени интерфейса
 ```
 
-某些 ROM 会把 USB 网卡归成未知 transport，只信标志位就会出现「IP 明明有、界面却说未连接转接器」。
+Некоторые прошивки относят USB-карту к неизвестному transport. Если верить только флагу, получится «IP уже есть, а интерфейс пишет, что карта не подключена».
 
-### 3. 「连接速率」的数据源分两种，语义完全不同
+### 3. У «скорости линка» два источника, и смысл у них разный
 
-- **有线** → `/sys/class/net/<iface>/speed`（协商速率）
-- **Wi-Fi** → 必须读 `WifiInfo`（`txLinkSpeedMbps` / `linkSpeed`），**这和系统设置里显示的是同一个数**
+- **Проводная сеть** → `/sys/class/net/<iface>/speed` (согласованная скорость)
+- **Wi-Fi** → нужно читать `WifiInfo` (`txLinkSpeedMbps` / `linkSpeed`), **это то же число, что в системных настройках**
 
-⚠️ 别对 Wi-Fi 用 `NetworkCapabilities.linkDownstreamBandwidthKbps` —— 那是按信号质量估算的**可用吞吐**，
-不是射频协商速率，会明显偏低（实测 1200 Mbps 的链路只报 194 Mbps，和系统设置对不上）。
+Не используйте для Wi-Fi `NetworkCapabilities.linkDownstreamBandwidthKbps`: это **оценка доступной полосы** по качеству сигнала, а не согласованная радиоскорость. Значение заметно ниже (на линке 1200 Мбит/с система показывала 194 Мбит/с).
 
-### 4. Android 10+ 起 `/sys/class/net` 会被 SELinux 拦
+### 4. На Android 10+ `/sys/class/net` может закрыть SELinux
 
-实测小米上报 `avc: denied { search } for name="net" dev="sysfs"`，于是**读不到网卡型号和协商速率**。
+На Xiaomi встречалось `avc: denied { search } for name="net" dev="sysfs"`, из-за этого **не читались модель карты и согласованная скорость**.
 
-对策：网卡型号改用 `UsbManager` 的 **VID/PID 映射**反推（不碰 sysfs、不需要权限），
-覆盖 Realtek RTL8152/8153/8156、ASIX AX88179/AX88772、Microchip LAN78xx 等常见桥接芯片。
+Обход: модель карты восстанавливается по **VID/PID** через `UsbManager` (без sysfs и без разрешений). Покрыты распространённые мосты Realtek RTL8152/8153/8156, ASIX AX88179/AX88772, Microchip LAN78xx.
 
-### 5. 把 iperf3 可执行文件随 APK 分发
+### 5. iperf3 кладётся внутрь APK
 
-安卓系统里没有 iperf3，必须自带；而 App 私有目录（filesDir）是 **noexec** 的，解压过去也执行不了。
-标准做法是伪装成「原生库」：
+В Android нет iperf3, его нужно везти с собой. Каталог приложения (`filesDir`) смонтирован как **noexec**, распакованный файл оттуда не запустится. Обычный способ — оформить бинарник как «нативную библиотеку»:
 
-1. 放 `app/src/main/jniLibs/arm64-v8a/libiperf3.so`（**必须叫 `lib*.so`** 才会被打包）
-2. `android:extractNativeLibs="true"`
-3. `packaging { jniLibs { useLegacyPackaging = true } }`
+1. положить `app/src/main/jniLibs/arm64-v8a/libiperf3.so` (**имя должно быть `lib*.so`**, иначе файл не попадёт в пакет);
+2. `android:extractNativeLibs="true"`;
+3. `packaging { jniLibs { useLegacyPackaging = true } }`.
 
-安装后系统会把它解压到 `nativeLibraryDir` 并带上可执行权限，运行时用
-`File(applicationInfo.nativeLibraryDir, "libiperf3.so")` 取路径。
+После установки система распакует файл в `nativeLibraryDir` с правом на исполнение. В runtime путь берётся так: `File(applicationInfo.nativeLibraryDir, "libiperf3.so")`.
 
-iperf3 输出**不用 `-J`**（只在结束时吐一次 JSON，拿不到实时进度），改为解析文本区间行 + `--forceflush`。
+Вывод iperf3 **не берётся через `-J`**: JSON приходит только в конце, живого прогресса нет. Вместо этого разбираются текстовые строки интервалов и используется `--forceflush`.
 
-### 6. ⚠️ 停止 iperf3 不能只靠协程取消
+### 6. Остановить iperf3 одной отменой корутины нельзя
 
-协程阻塞在 `InputStream.readLine()` 上是**线程阻塞，不响应协程取消**，`finally` 里清理不到进程
-—— 点了"停止"进程还在跑，服务端会一直占着 5201 端口。
+Корутина, заблокированная на `InputStream.readLine()`, стоит в **блокирующем чтении потока и не реагирует на отмену**. В `finally` процесс не очищается: после «Стоп» процесс продолжает работать, сервер держит порт 5201.
 
-所以要持有进程引用并 `destroyForcibly()`。**但这样又会踩第二个坑**：强杀时阻塞中的 `read()`
-**抛的是 `InterruptedIOException` 而不是返回 `null`**，读循环如果只有 `try/finally` 没有 `catch`，
-异常就会穿透 flow 冒到 `viewModelScope.launch`，**直接把 App 搞崩**：
+Поэтому хранится ссылка на процесс и вызывается `destroyForcibly()`. **Здесь вторая ловушка**: при принудительной остановке заблокированный `read()` **бросает `InterruptedIOException`, а не возвращает `null`**. Если в цикле чтения есть только `try/finally` без `catch`, исключение проходит через flow в `viewModelScope.launch` и **роняет приложение**:
 
 ```
 FATAL EXCEPTION: main
@@ -146,40 +150,37 @@ java.io.InterruptedIOException: read interrupted
     at java.io.BufferedReader.readLine(...)
 ```
 
-正确姿势是两层防护：① 最内层把 `IOException` 吞掉视为正常结束；
-② `collect` 前加 `Flow.catch {}` 兜底（它不捕获 `CancellationException`，不影响取消语义）。
+Нужны два слоя защиты: 1) во внутреннем контуре проглотить `IOException` как нормальное завершение; 2) перед `collect` поставить `Flow.catch {}` (`CancellationException` он не перехватывает, семантика отмены сохраняется).
 
-> 这一条是**纯读代码推不出来**的 —— 只有真机跑一遍才暴露。
+> Это нельзя вывести только чтением кода: ошибка проявилась на реальном устройстве.
 
-### 7. 动态文本不打包字体
+### 7. Динамический текст не пакуется в шрифт
 
-只打包 **Noto Serif SC** + **JetBrains Mono**（并做了子集化，共 ~1.4 MB）；
-SSID、网卡型号、接口名等**动态文本刻意走系统默认字体**，靠 Android 字体回退，从根上避免豆腐块。
+В APK лежат **Noto Serif SC** и **JetBrains Mono** (subset, около 1,4 МБ). SSID, модель карты, имя интерфейса и другой **динамический текст специально идут системным шрифтом**, чтобы Android сам подобрал fallback и не показал пустые квадраты.
 
-## 已知限制
+## Известные ограничения
 
-- **依赖 ROM 带 USB 以太网驱动**。可这样验证：`adb shell ip link`，插拔转接器对比是否多出 `eth0` / `usb0` / `rndis0`。
-  实测小米 12S（Android 13）内置 `CONFIG_USB_RTL8152=y` / `CONFIG_USB_NET_CDCETHER=y`，
-  并有 `asix.ko`、`ax88179_178a.ko`；但**未开启** RNDIS 与 SMSC95xx。
-- **iperf3 只提供 arm64-v8a 构建**，其他架构会显示「未找到 iperf3 可执行文件」优雅降级，不影响 IP 相关功能。
-- **服务端模式会绑定所有网络接口**（`[::]:5201`），请只在可信网络开启。
-- 客户端测速连不上时**优先查对端防火墙**（Windows 需放行入站 5201）。
-- **MAC 地址在 Android 10+ 可能返回 null**（隐私策略）→ 显示 `—`。
-- **Wi-Fi 名称需要定位权限**，App 不主动索要，拿不到时界面只显示「WLAN」。
-- 「插入网卡自动检测」开关**不能触发 DHCP**（DHCP 由系统完成），它控制的是"是否自动记录"。
+- **Нужна прошивка с драйвером USB Ethernet.** Проверка: `adb shell ip link`, затем сравнить список до и после вставки карты — должен появиться `eth0` / `usb0` / `rndis0`.
+  На Xiaomi 12S (Android 13) были `CONFIG_USB_RTL8152=y` / `CONFIG_USB_NET_CDCETHER=y`, а также `asix.ko` и `ax88179_178a.ko`; **RNDIS и SMSC95xx не были включены**.
+- **iperf3 собран только для arm64-v8a.** На другой архитектуре приложение покажет «Исполняемый файл iperf3 не найден» и продолжит работать с IP.
+- **Режим сервера слушает все сетевые интерфейсы** (`[::]:5201`). Включайте его только в доверенной сети.
+- Если клиентский тест не подключается, **сначала проверьте firewall на другой стороне** (в Windows нужно разрешить входящий 5201).
+- **MAC-адрес на Android 10+ может вернуться как null** (политика конфиденциальности) → на экране будет `—`.
+- **Имя Wi-Fi требует разрешения на геолокацию.** Приложение само его не запрашивает; если имени нет, на экране остаётся «WLAN».
+- Переключатель «Автообнаружение при подключении карты» **не запускает DHCP** (DHCP выполняет система). Он управляет только автозаписью в журнал.
 
-## 第三方组件
+## Сторонние компоненты
 
-详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。简要：
+Подробности: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Кратко:
 
-| 组件 | 许可 |
+| Компонент | Лицензия |
 |---|---|
-| [iperf3](https://github.com/esnet/iperf) 3.22（预编译二进制） | BSD-3-Clause |
+| [iperf3](https://github.com/esnet/iperf) 3.22 (готовая сборка) | BSD-3-Clause |
 | [Noto Serif SC](https://fonts.google.com/noto/specimen/Noto+Serif+SC) | SIL OFL 1.1 |
 | [JetBrains Mono](https://www.jetbrains.com/lp/mono/) | Apache-2.0 |
 
-iperf3 的 Android 预编译产物来自 [davidBar-On/android-iperf3](https://github.com/davidBar-On/android-iperf3)。
+Готовая Android-сборка iperf3 взята из [davidBar-On/android-iperf3](https://github.com/davidBar-On/android-iperf3).
 
-## 许可
+## Лицензия
 
 [MIT](LICENSE) © 2026 bybixi

@@ -1,8 +1,16 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.google.devtools.ksp)
+}
+
+val keystorePropertiesFile = rootProject.file("keystore.properties")
+val keystoreProperties = Properties()
+if (keystorePropertiesFile.exists()) {
+    keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
 }
 
 android {
@@ -16,14 +24,27 @@ android {
         versionCode = 1
         versionName = "1.4.0"
         vectorDrawables { useSupportLibrary = true }
-        // iperf3 只提供 arm64 构建
+        // iperf3 is packaged for arm64 only
         ndk { abiFilters += listOf("arm64-v8a") }
+    }
+
+    signingConfigs {
+        create("release") {
+            val storeFilePath = keystoreProperties.getProperty("storeFile")
+            if (!storeFilePath.isNullOrBlank()) {
+                storeFile = rootProject.file(storeFilePath)
+                storePassword = keystoreProperties.getProperty("storePassword")
+                keyAlias = keystoreProperties.getProperty("keyAlias")
+                keyPassword = keystoreProperties.getProperty("keyPassword")
+            }
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
+            signingConfig = signingConfigs.getByName("release")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -31,8 +52,8 @@ android {
         }
     }
 
-    // Kotlin 2.x: Compose 编译器由 org.jetbrains.kotlin.plugin.compose 提供，
-    // 这里【不能】再写 composeOptions { kotlinCompilerExtensionVersion = ... }
+    // Kotlin 2.x: the Compose compiler is provided by org.jetbrains.kotlin.plugin.compose.
+    // Do not also set composeOptions { kotlinCompilerExtensionVersion = ... }.
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -45,9 +66,9 @@ android {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
-        // iperf3 是以「原生库」形式塞进 APK 的（jniLibs/arm64-v8a/libiperf3.so）。
-        // 必须 useLegacyPackaging=true，安装时才会被解压到 nativeLibraryDir 并带上可执行权限 ——
-        // 这是安卓上把一个可执行文件随 App 分发的标准做法（app 私有目录是不可执行的）。
+        // iperf3 is packed as a native library (jniLibs/arm64-v8a/libiperf3.so).
+        // useLegacyPackaging=true is required so it is extracted to nativeLibraryDir
+        // with execute permission. App-private dirs are not executable.
         jniLibs {
             useLegacyPackaging = true
         }
@@ -57,7 +78,7 @@ android {
     }
 }
 
-// kotlinOptions 在 AGP 8.x 已废弃，改用 kotlin.compilerOptions（AGP 9 会移除旧写法）
+// kotlinOptions is deprecated in AGP 8.x; use kotlin.compilerOptions instead.
 kotlin {
     compilerOptions {
         jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)

@@ -626,7 +626,7 @@ private val previewSettings = AppSettings(
     speedStreams = 4,
 )
 
-@Preview(name = "测速 · 客户端待机", widthDp = 390, heightDp = 844)
+@Preview(name = "Speed client idle", widthDp = 390, heightDp = 844)
 @Composable
 private fun PSpeedIdle() {
     LocalIpTheme {
@@ -646,7 +646,7 @@ private fun PSpeedIdle() {
     }
 }
 
-@Preview(name = "测速 · 测速中", widthDp = 390, heightDp = 844)
+@Preview(name = "Speed test running", widthDp = 390, heightDp = 844)
 @Composable
 private fun PSpeedRunning() {
     LocalIpTheme {
@@ -677,7 +677,7 @@ private fun PSpeedRunning() {
     }
 }
 
-@Preview(name = "测速 · 服务端监听中", widthDp = 390, heightDp = 844)
+@Preview(name = "Speed server listening", widthDp = 390, heightDp = 844)
 @Composable
 private fun PSpeedServer() {
     LocalIpTheme {

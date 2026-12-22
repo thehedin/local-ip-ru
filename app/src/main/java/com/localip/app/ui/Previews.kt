@@ -77,7 +77,7 @@ private val sampleRecords = listOf(
     ConnRecord(2, "192.168.31.56", "ETHERNET", null, "eth0", daysAgo(1)),
     ConnRecord(3, "172.20.10.4", "WIFI", "FY-15-416-5G", "wlan0", daysAgo(2)),
     ConnRecord(4, "192.168.0.14", "ETHERNET", null, "eth0", daysAgo(4)),
-    ConnRecord(5, "10.0.0.23", "WIFI", "会议室访客 Wi-Fi", "wlan0", daysAgo(7)),
+    ConnRecord(5, "10.0.0.23", "WIFI", "Guest Wi-Fi", "wlan0", daysAgo(7)),
     ConnRecord(6, "192.168.43.77", "USB_TETHER", null, "rndis0", daysAgo(10)),
 )
 
@@ -87,11 +87,11 @@ private fun daysAgo(days: Int): Long =
     Calendar.getInstance().apply { add(Calendar.DAY_OF_YEAR, -days) }.timeInMillis
 
 internal fun srcLabel(source: NetSource): String = when (source) {
-    NetSource.ETHERNET -> "有线网卡"
+    NetSource.ETHERNET -> "Проводная карта"
     NetSource.WIFI -> "WLAN"
-    NetSource.CELLULAR -> "移动数据"
-    NetSource.USB_TETHER -> "USB 网络共享"
-    NetSource.NONE -> "无网络"
+    NetSource.CELLULAR -> "Мобильные данные"
+    NetSource.USB_TETHER -> "USB-раздача сети"
+    NetSource.NONE -> "Нет сети"
 }
 
 /** 把内容套进 390×844 的手机框，并带上底部导航 —— 与设计稿的画板一致。
@@ -119,7 +119,7 @@ internal fun PhoneFrame(
 // 01 / 05 / 06 / 兜底
 // ---------------------------------------------------------------------------
 
-@Preview(name = "01 概览 · 有线", widthDp = 390, heightDp = 844)
+@Preview(name = "01 Overview wired", widthDp = 390, heightDp = 844)
 @Composable
 private fun P01OverviewWired() {
     LocalIpTheme {
@@ -135,7 +135,7 @@ private fun P01OverviewWired() {
     }
 }
 
-@Preview(name = "06 检测中 · DHCP", widthDp = 390, heightDp = 844)
+@Preview(name = "06 Detecting DHCP", widthDp = 390, heightDp = 844)
 @Composable
 private fun P06OverviewDetecting() {
     LocalIpTheme {
@@ -151,7 +151,7 @@ private fun P06OverviewDetecting() {
     }
 }
 
-@Preview(name = "06b 检测中 · 超时", widthDp = 390, heightDp = 844)
+@Preview(name = "06b Detecting timeout", widthDp = 390, heightDp = 844)
 @Composable
 private fun P06bOverviewTimeout() {
     LocalIpTheme {
@@ -167,7 +167,7 @@ private fun P06bOverviewTimeout() {
     }
 }
 
-@Preview(name = "05 概览 · 未连接转接器", widthDp = 390, heightDp = 844)
+@Preview(name = "05 Overview no adapter", widthDp = 390, heightDp = 844)
 @Composable
 private fun P05OverviewFallback() {
     LocalIpTheme {
@@ -187,7 +187,7 @@ private fun P05OverviewFallback() {
 // 02 / 03 / 04
 // ---------------------------------------------------------------------------
 
-@Preview(name = "02 网络详情", widthDp = 390, heightDp = 844)
+@Preview(name = "02 Network details", widthDp = 390, heightDp = 844)
 @Composable
 private fun P02Detail() {
     LocalIpTheme {
@@ -197,7 +197,7 @@ private fun P02Detail() {
     }
 }
 
-@Preview(name = "03 连接记录", widthDp = 390, heightDp = 844)
+@Preview(name = "03 Connection log", widthDp = 390, heightDp = 844)
 @Composable
 private fun P03Records() {
     LocalIpTheme {
@@ -214,7 +214,7 @@ private fun P03Records() {
     }
 }
 
-@Preview(name = "04 设置", widthDp = 390, heightDp = 844)
+@Preview(name = "04 Settings", widthDp = 390, heightDp = 844)
 @Composable
 private fun P04Settings() {
     LocalIpTheme {
@@ -233,7 +233,7 @@ private fun P04Settings() {
 // 07 清空确认弹窗 + 网关探测弹窗
 // ---------------------------------------------------------------------------
 
-@Preview(name = "07 清空确认弹窗", widthDp = 390, heightDp = 844)
+@Preview(name = "07 Clear confirm dialog", widthDp = 390, heightDp = 844)
 @Composable
 private fun P07ClearDialog() {
     LocalIpTheme {
@@ -255,7 +255,7 @@ private fun P07ClearDialog() {
     }
 }
 
-@Preview(name = "网关探测结果", widthDp = 390, heightDp = 844)
+@Preview(name = "Gateway ping result", widthDp = 390, heightDp = 844)
 @Composable
 private fun PPingDialog() {
     LocalIpTheme {

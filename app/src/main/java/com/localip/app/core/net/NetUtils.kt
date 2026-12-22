@@ -2,6 +2,7 @@ package com.localip.app.core.net
 
 import android.content.Context
 import android.hardware.usb.UsbManager
+import com.localip.app.R
 import java.io.File
 import java.net.Inet4Address
 import java.net.Inet6Address
@@ -88,7 +89,7 @@ object NetUtils {
      * （实测小米 HyperOS 报 `avc: denied { search } for name="net"`），
      * 所以这只是**第一优先**手段，读不到要退到 [usbEthernetName]。
      */
-    fun adapterNameFromSys(iface: String?): String? {
+    fun adapterNameFromSys(context: Context, iface: String?): String? {
         if (iface == null) return null
         val driver = runCatching {
             File("/sys/class/net/$iface/device/uevent")
@@ -104,9 +105,10 @@ object NetUtils {
             driver.startsWith("r8152") -> "Realtek RTL8152/8153"
             driver.startsWith("r8156") -> "Realtek RTL8156"
             driver.startsWith("ax88179") || driver.startsWith("ax8817x") -> "ASIX AX88179"
-            driver.startsWith("asix") -> "ASIX USB 以太网"
-            driver.startsWith("cdc_ether") || driver.startsWith("cdc_ncm") -> "USB 以太网 (CDC)"
-            driver.startsWith("rndis") -> "USB 以太网 (RNDIS)"
+            driver.startsWith("asix") -> context.getString(R.string.adapter_asix_usb)
+            driver.startsWith("cdc_ether") || driver.startsWith("cdc_ncm") ->
+                context.getString(R.string.adapter_usb_cdc)
+            driver.startsWith("rndis") -> context.getString(R.string.adapter_usb_rndis)
             driver.startsWith("smsc95") -> "SMSC LAN95xx"
             driver.startsWith("lan78xx") -> "Microchip LAN78xx"
             else -> driver.replace('_', ' ')
@@ -124,26 +126,26 @@ object NetUtils {
             val usb = context.getSystemService(Context.USB_SERVICE) as? UsbManager
                 ?: return@runCatching null
             usb.deviceList.values.firstNotNullOfOrNull { device ->
-                usbEthernetModel(device.vendorId, device.productId)
+                usbEthernetModel(context, device.vendorId, device.productId)
             }
         }.getOrNull()
     }
 
     /** VID/PID → 可读型号，覆盖常见 USB 以太网桥接芯片 */
-    fun usbEthernetModel(vid: Int, pid: Int): String? = when {
+    fun usbEthernetModel(context: Context, vid: Int, pid: Int): String? = when {
         vid == 0x0BDA && pid == 0x8153 -> "Realtek RTL8153"
         vid == 0x0BDA && pid == 0x8152 -> "Realtek RTL8152"
         vid == 0x0BDA && pid == 0x8156 -> "Realtek RTL8156"
         vid == 0x0BDA && pid == 0x8150 -> "Realtek RTL8150"
-        vid == 0x0BDA -> "Realtek USB 以太网"
+        vid == 0x0BDA -> context.getString(R.string.adapter_realtek_usb)
         vid == 0x0B95 && pid == 0x1790 -> "ASIX AX88179"
         vid == 0x0B95 && pid == 0x7720 -> "ASIX AX88772"
         vid == 0x0B95 && pid == 0x772B -> "ASIX AX88772B"
-        vid == 0x0B95 -> "ASIX USB 以太网"
+        vid == 0x0B95 -> context.getString(R.string.adapter_asix_usb)
         vid == 0x0424 && pid == 0x7500 -> "Microchip LAN7500"
         vid == 0x0424 && pid == 0x7800 -> "Microchip LAN7800"
-        vid == 0x0424 -> "Microchip / SMSC USB 以太网"
-        vid == 0x0525 && pid == 0xA4A2 -> "USB 以太网 (RNDIS)"
+        vid == 0x0424 -> context.getString(R.string.adapter_microchip_usb)
+        vid == 0x0525 && pid == 0xA4A2 -> context.getString(R.string.adapter_usb_rndis)
         else -> null
     }
 }

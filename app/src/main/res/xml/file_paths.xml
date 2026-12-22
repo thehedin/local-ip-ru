@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <paths>
-    <!-- CSV 导出落在 cache 目录，通过 FileProvider 分享 -->
+    <!-- CSV export is written to cache and shared via FileProvider -->
     <cache-path
         name="exports"
         path="exports/" />

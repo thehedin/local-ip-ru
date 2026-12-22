@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Local IP</string>
+    <string name="app_subtitle">USB-C to RJ45 network tool</string>
+
+    <!-- Bottom navigation -->
+    <string name="tab_overview">Overview</string>
+    <string name="tab_detail">Details</string>
+    <string name="tab_records">Log</string>
+    <string name="tab_settings">Settings</string>
+    <string name="tab_speed">Speed</string>
+
+    <!-- Speed test (iperf3) -->
+    <string name="speed_subtitle">iperf3 LAN bandwidth test</string>
+    <string name="speed_subtitle_server">iperf3 server</string>
+    <string name="speed_role_client">Client</string>
+    <string name="speed_role_server">Server</string>
+    <string name="sec_server">Server</string>
+    <string name="row_host">Server address</string>
+    <string name="row_port">Port</string>
+    <string name="sec_params">Test parameters</string>
+    <string name="row_proto">Protocol</string>
+    <string name="row_streams">Parallel streams</string>
+    <string name="row_duration">Duration</string>
+    <string name="row_direction">Direction</string>
+    <string name="btn_start_speed">Start test</string>
+    <string name="sec_speed_history">Recent tests</string>
+    <string name="duration_fmt">%1$d s</string>
+    <string name="streams_fmt">%1$d streams</string>
+    <string name="direction_download">Download</string>
+    <string name="direction_upload">Upload</string>
+    <string name="direction_both">Bidirectional</string>
+    <string name="speed_chip_running">Testing</string>
+    <string name="speed_chip_done">Done</string>
+    <string name="btn_test_again">Test again</string>
+    <string name="sec_result">Results</string>
+    <string name="btn_start_server">Start server</string>
+    <string name="server_cmd_fmt">iperf3 -c %1$s</string>
+    <string name="proto_tcp">TCP</string>
+    <string name="proto_udp">UDP</string>
+    <string name="btn_stop_speed">Stop test</string>
+    <string name="speed_remaining_fmt">%1$d s left</string>
+    <string name="sec_live">Live data</string>
+    <string name="row_transfer">Transferred</string>
+    <string name="row_retr">Retransmits</string>
+    <string name="row_jitter">Jitter</string>
+    <string name="row_loss">Loss</string>
+    <string name="speed_running_subtitle">Testing · %1$s %2$s</string>
+    <string name="server_chip_fmt">Listening · %1$s</string>
+    <string name="server_waiting">Waiting for a computer to connect…</string>
+    <string name="server_connected_fmt">Connected devices: %1$d</string>
+    <string name="btn_stop_server">Stop server</string>
+    <string name="sec_cmd">Run on the computer</string>
+    <string name="row_command">Command</string>
+    <string name="hint_server">Keep the computer and phone on the same LAN. Leave this screen in the foreground during the test. Do not start the server on public Wi-Fi or other untrusted networks.</string>
+    <string name="speed_history_meta_fmt">%1$s · %2$s · %3$d streams</string>
+    <string name="speed_history_empty">No speed-test records yet</string>
+    <string name="pick_host_title">Server address</string>
+    <string name="pick_port_title">Port</string>
+    <string name="pick_proto_title">Protocol</string>
+    <string name="pick_duration_title">Test duration</string>
+    <string name="pick_direction_title">Test direction</string>
+    <string name="pick_streams_title">Parallel streams</string>
+    <string name="speed_error_no_binary">iperf3 executable not found (this device ABI may be unsupported)</string>
+    <string name="speed_error_fmt">Speed test failed: %1$s</string>
+    <string name="speed_error_host">Enter the server address first</string>
+    <string name="toast_speed_running">A test is already running, stop it first</string>
+
+    <!-- Overview -->
+    <string name="ip_label">Device IPv4 address</string>
+    <string name="btn_copy_ip">Copy IP address</string>
+    <string name="chip_wired">Wired adapter · connected</string>
+    <string name="chip_no_adapter">Adapter not connected</string>
+    <string name="chip_detecting">Getting IP</string>
+    <string name="chip_disconnected">No network detected</string>
+    <string name="btn_getting">Getting address…</string>
+    <string name="qa_share">Share</string>
+    <string name="qa_refresh">Refresh</string>
+    <string name="qa_gateway">Ping gateway</string>
+    <string name="section_overview">Connection overview</string>
+    <string name="section_more">All parameters</string>
+    <string name="row_gateway">Gateway</string>
+    <string name="row_mask">Subnet mask</string>
+    <string name="row_dns">DNS</string>
+    <string name="notice_wired">After the adapter is plugged in, the address is obtained over DHCP; the router does not need manual setup</string>
+    <string name="hint_no_adapter">The IP shown now comes from Wi-Fi, not from the wired adapter. After the adapter is connected, the address will switch to the wired one.</string>
+
+    <!-- Network source -->
+    <string name="source_prefix">Source: </string>
+    <string name="source_ethernet">Wired adapter</string>
+    <string name="source_wlan">WLAN</string>
+    <string name="source_cellular">Mobile data</string>
+    <string name="source_none">No network</string>
+    <string name="source_usb_tether">USB tethering</string>
+
+    <!-- Detecting -->
+    <string name="proto_dhcp">DHCP</string>
+    <string name="wired_meta_fmt">%1$s · obtained via DHCP</string>
+    <string name="detecting_meta">%1$s · adapter detected</string>
+    <string name="section_progress">Address acquisition</string>
+    <string name="step_detected">USB adapter detected</string>
+    <string name="step_requesting">Sending a DHCP request to the router</string>
+    <string name="step_waiting">Waiting for an IPv4 address</string>
+    <string name="step_timeout">Timed out: check the cable and the router DHCP</string>
+    <string name="step_timeout_desc">Reconnect the adapter or try another LAN port on the router</string>
+
+    <!-- Connection guide -->
+    <string name="section_guide">How to connect</string>
+    <string name="guide_1_title">Plug in the adapter</string>
+    <string name="guide_1_desc">Insert the USB-C to RJ45 adapter into the phone</string>
+    <string name="guide_2_title">Connect the cable</string>
+    <string name="guide_2_desc">Plug one end into the adapter and the other into a router LAN port</string>
+    <string name="guide_3_title">Switch to wired</string>
+    <string name="guide_3_desc">The phone starts DHCP automatically and the IP updates to the wired address</string>
+
+    <!-- Network details -->
+    <string name="title_detail">Network details</string>
+    <string name="sec_identity">Addressing</string>
+    <string name="sec_routing">Routing and DNS</string>
+    <string name="sec_link">Link parameters</string>
+    <string name="row_ipv4">IPv4 address</string>
+    <string name="row_ipv6">IPv6 address</string>
+    <string name="row_mac">MAC address</string>
+    <string name="row_dns1">Primary DNS</string>
+    <string name="row_dns2">Secondary DNS</string>
+    <string name="row_speed">Link speed</string>
+    <string name="row_mtu">MTU</string>
+    <string name="row_adapter">Adapter model</string>
+    <string name="value_empty">—</string>
+    <string name="value_mac_random">Randomized address</string>
+    <string name="speed_duplex_fmt">%1$d Mbps full duplex</string>
+    <string name="speed_plain_fmt">%1$d Mbps</string>
+
+    <!-- Connection log -->
+    <string name="title_records">Connection log</string>
+    <string name="records_subtitle">Automatically keeps the last %1$d connections</string>
+    <string name="btn_clear">Clear</string>
+    <string name="status_current">Current connection</string>
+    <string name="status_disconnected">Disconnected</string>
+    <string name="records_empty_title">No connection records yet</string>
+    <string name="records_empty_desc">After you plug in the adapter and cable, each assigned IP will be stored here</string>
+    <string name="dialog_title">Clear the entire connection log?</string>
+    <string name="dialog_desc">This will delete %1$d saved connection records. This cannot be undone.</string>
+    <string name="dialog_desc_empty">There are no records to clear.</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="toast_cleared">Connection log cleared</string>
+    <string name="toast_copied">IP address copied</string>
+    <string name="toast_no_ip">No IP address to copy</string>
+    <string name="toast_notify_denied">Notification permission was denied, the alert is turned off</string>
+    <string name="toast_export_failed">Export failed, try again later</string>
+    <string name="toast_export_empty">No records to export</string>
+
+    <!-- Time labels -->
+    <string name="time_today">today %1$s</string>
+    <string name="time_yesterday">yesterday %1$s</string>
+    <string name="time_date">%1$d/%2$d %3$s</string>
+
+    <!-- Settings -->
+    <string name="title_settings">Settings</string>
+    <string name="settings_subtitle">Auto-detect and display preferences</string>
+    <string name="sec_auto">Auto-detect</string>
+    <string name="sw_auto_detect">Auto-detect when the adapter is plugged in</string>
+    <string name="sw_auto_detect_desc">Refresh and record after a USB adapter is detected</string>
+    <string name="sw_notify">Notify on successful connection</string>
+    <string name="sw_notify_desc">Show the assigned IP address in the notification shade</string>
+    <string name="sw_autocopy">Auto-copy IP to the clipboard</string>
+    <string name="sw_autocopy_desc">Copy the current IP after each successful connection</string>
+    <string name="sec_common">General</string>
+    <string name="row_format">IP display format</string>
+    <string name="row_limit">Records to keep</string>
+    <string name="row_export">Export connection log</string>
+    <string name="row_about">About Local IP</string>
+    <string name="val_dotted">Dotted decimal</string>
+    <string name="val_cidr">CIDR</string>
+    <string name="limit_fmt">Last %1$d</string>
+    <string name="val_csv">CSV file</string>
+    <string name="val_version">Version %1$s</string>
+    <string name="footer_note">Local IP · designed for USB-C to RJ45 adapters</string>
+    <string name="pick_format_title">IP display format</string>
+    <string name="pick_limit_title">Records to keep</string>
+    <string name="about_title">About Local IP</string>
+    <string name="about_body">Version %1$s\n\nA small tool for quickly viewing the local LAN IP, designed for USB-C to RJ45 adapters: after the adapter and cable are connected, it reads the address assigned by the router.\n\nAll data stays on this device.\n\nOriginal author: bybixi. MIT license.</string>
+
+    <!-- Gateway ping -->
+    <string name="ping_title">Ping gateway</string>
+    <string name="ping_running">Probing…</string>
+    <string name="ping_result">%1$s\navg %2$s ms · min %3$s ms · loss %4$d/%5$d</string>
+    <string name="ping_fail">Probe failed: gateway %1$s is unreachable</string>
+    <string name="ping_no_gateway">No default gateway to probe</string>
+    <string name="btn_ok">OK</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_name">Network connection</string>
+    <string name="notif_channel_desc">Alert when an IP address is obtained</string>
+    <string name="notif_title">IP address obtained</string>
+    <string name="notif_text">%1$s · %2$s</string>
+
+    <!-- Export and share -->
+    <string name="export_share_title">Export connection log</string>
+    <string name="csv_header">IP,Source,Detail,Interface,Time\n</string>
+    <string name="share_line_fmt">%1$s: %2$s</string>
+
+    <!-- Adapter model labels shown in the UI and stored in the connection log -->
+    <string name="adapter_realtek_usb">Realtek USB Ethernet</string>
+    <string name="adapter_asix_usb">ASIX USB Ethernet</string>
+    <string name="adapter_microchip_usb">Microchip / SMSC USB Ethernet</string>
+    <string name="adapter_usb_cdc">USB Ethernet (CDC)</string>
+    <string name="adapter_usb_rndis">USB Ethernet (RNDIS)</string>
+
+    <!-- Accessibility -->
+    <string name="cd_refresh">Refresh</string>
+    <string name="cd_share">Share</string>
+</resources>
